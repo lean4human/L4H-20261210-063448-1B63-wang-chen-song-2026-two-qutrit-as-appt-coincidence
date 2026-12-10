@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063448-1B63-wang-chen-song-2026-two-qutrit-as-appt-coincidence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do the set $\\mathrm{AS}_{3,3}$ of absolutely separable states and the set $\\mathrm{AP}_{3,3}$ of absolutely PPT states on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ coincide?",
+          "title": "Do absolutely separable and absolutely PPT states coincide for two qutrits?",
+          "value": "Equality would characterize absolute separability through positivity of the partial transpose throughout the global unitary orbit. A counterexample would yield an entangled two-qutrit state whose entire global unitary orbit is PPT."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上，绝对可分态集合 $\\mathrm{AS}_{3,3}$ 与绝对正偏转置态集合 $\\mathrm{AP}_{3,3}$ 是否相等？",
+          "title": "双三能级绝对可分态与绝对正偏转置态是否重合？",
+          "value": "若两集合相等，就能用整个全局酉轨道上的偏转置半正定性刻画绝对可分性。若存在反例，则可得到一个整个全局酉轨道均为正偏转置的双三能级纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nalan Wang",
+          "Lin Chen",
+          "Zhiwei Song"
+        ],
+        "locator": "arXiv:2603.20717v1, Abstract, p. 1, first sentence. See also § I, p. 2, the paragraph beginning “By definition”, and § II, Definition 1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Wang, Chen and Song restate the question for two qutrits in the abstract. Their introduction credits Arunachalam, Johnston and Russo in reference [29] for the general problem and records the known inclusion $\\mathrm{AS}_{3,3}\\subseteq\\mathrm{AP}_{3,3}$ as part of the general inclusion. Wang, Chen and Song study the geometry of full-rank absolutely PPT states with exactly three distinct eigenvalues. Tran’s Theorem C gives absolute separability under the sufficient spectral inequality of Ahiable, Kothakonda and Winter, Eq. (31).",
+        "revision": "6adbe563426c600ff20fdbbef4846420ca4f04ad",
+        "sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac"
+      },
+      "state": "preparing",
+      "target_digest": "4821ffaaf86caf9e4f67c1a10e12cf25522c1d1a0357380431dc5060329b203c"
+    }
+  }
 }
