@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equivalence includes rank-deficient and degenerate-spectrum states. The paper’s extreme-point classification imposes separate restrictions.",
+      "clause": "coincidence",
+      "conclusion": "The biconditional gives both inclusions and hence equality. Section I supplies AS ⇒ AP as background, leaving AP ⇒ AS as the substantive open direction.",
+      "definitions": "Membership in each set means satisfying the corresponding absolute predicate on the same complex bipartite state space.",
+      "dependencies": "The proposition refers to the two explicit Lean predicates and the density-matrix conditions. Its declaration depends on no imported theorem asserting the equivalence.",
+      "hypotheses": "The two antecedents test positive semidefiniteness and trace one on the input matrix. Every spectrum and rank compatible with them is allowed.",
+      "nonvacuity": "The maximally mixed state belongs to both sets. Its unitary orbit is a singleton and its density matrix is a product of local maximally mixed states.",
+      "quantifiers": "The universal binder ranges over every two-qutrit density matrix. Each side separately quantifies over all global unitaries through its defining predicate.",
+      "scope_and_credit": "The abstract restates this two-qutrit instance. Section I credits Arunachalam, Johnston and Russo for the general problem in [29].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix fails normalization. The domain accepts singular, pure, full-rank, and repeated-spectrum states when they meet the density conditions.",
+      "clause": "density-matrices",
+      "conclusion": "Both absolute properties are evaluated on the same matrix after the two density conditions, yielding an equality of subsets of that domain.",
+      "definitions": "PairMatrix is the matrix type over the nine ordered pairs of qutrit basis indices. PosSemidef and trace express the standard density conditions.",
+      "dependencies": "The domain uses the Mathlib matrix type over complex numbers and the standard trace and positive-semidefinite predicates.",
+      "hypotheses": "Positive semidefiniteness includes Hermiticity and nonnegative eigenvalues. The trace is exactly one, as for the states in the manuscript.",
+      "nonvacuity": "The identity divided by nine is positive semidefinite and has unit trace because the pair basis contains exactly nine elements.",
+      "quantifiers": "The outer forall starts with all pair-indexed complex matrices and the two implications restrict the assertion to every eligible density matrix.",
+      "scope_and_credit": "The two-qutrit restriction comes from the abstract. Full rank and three distinct eigenvalues characterize the paper’s narrower geometric investigation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight condition permits zero coefficients and the trace normalization permits singular local factors. With k = 0 the weights sum to zero, so that case supplies no witness.",
+      "clause": "separability",
+      "conclusion": "The defining equality reconstructs the entire bipartite matrix from the finite convex combination. This equality characterizes separability in the frozen question.",
+      "definitions": "Each summand scales the Kronecker product A_i ⊗ B_i by its real weight. This is the product-state convex sum of Section II.",
+      "dependencies": "Finite sums over Fin k, real scalar multiplication, matrix trace and positivity, and the complex Kronecker product are supplied by Mathlib.",
+      "hypotheses": "Every weight is nonnegative and all weights sum to one. Every local factor is positive semidefinite and has trace one on a three-dimensional space.",
+      "nonvacuity": "A product of any two local density matrices is witnessed by a single term of unit weight, for example the two local normalized identities.",
+      "quantifiers": "For each candidate separable state, there exist a finite length, real weights, and two indexed local families. Positivity and normalization of factors apply at every index.",
+      "scope_and_credit": "The paper states the general product-state definition in Section II. The frozen decomposition expands that definition in the fixed three-by-three local dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries stay fixed and applying the same swap twice recovers each original entry. These facts also hold for singular matrices.",
+      "clause": "second-partial-transpose",
+      "conclusion": "The definition produces the matrix to which the positive-semidefinite test applies. Applying it to a product A ⊗ B gives A ⊗ Bᵀ.",
+      "definitions": "The output at ((i₁,i₂),(j₁,j₂)) reads the input at ((i₁,j₂),(j₁,i₂)). This applies ordinary transpose on the second factor in the product basis.",
+      "dependencies": "The definition is entrywise on the product index type and uses its first and second projections. PosSemidef is tested separately by the AP predicate.",
+      "hypotheses": "The construction uses the fixed ordered pair basis. The surrounding AP predicate applies it to a unitary conjugate of a density matrix.",
+      "nonvacuity": "This operation fixes the normalized identity, so the partial-transpose test is satisfied on at least one input density matrix.",
+      "quantifiers": "The entry formula applies to every row pair i and column pair j of the input matrix and defines an operation on all pair matrices.",
+      "scope_and_credit": "The paper uses the usual PPT criterion in Sections I–II. The frozen manuscript specifies the standard product basis and the second-factor convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and entangling unitaries are included in the same unitary group. The definition applies to every rank and permits spectra with multiplicities.",
+      "clause": "absolute-separability",
+      "conclusion": "Definition 1 requires separability throughout the unitary orbit. The identity unitary supplies the ordinary separability condition on the original state.",
+      "definitions": "The product U.val * ρ * U.valᴴ is conjugation by the complex unitary U. The predicate on that product is the finite convex decomposition.",
+      "dependencies": "This predicate uses the Mathlib matrix unitary group, multiplication and adjoint, together with the preceding explicit separable predicate.",
+      "hypotheses": "The target supplies positivity and trace one for the input state. Unitary conjugation preserves both properties and the definition allows every global unitary.",
+      "nonvacuity": "The normalized identity is fixed under all global unitary conjugations and has a product-state decomposition with one term.",
+      "quantifiers": "For each input density matrix and every element of the full unitary group, the conjugated state must admit its own finite separability witness.",
+      "scope_and_credit": "This is the AS half of Definition 1, specialized to two qutrits. Section I records its implication to absolute PPT as part of the general inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test allows zero eigenvalues of the partial transpose. The conjugation includes the identity and all other unitaries on the entire tensor product.",
+      "clause": "absolute-ppt",
+      "conclusion": "The predicate gives positivity under partial transpose at every point of the global unitary orbit, exactly the AP class used in the question.",
+      "definitions": "The definition first forms UρU† and then takes its second-factor partial transpose, which is tested for positive semidefiniteness.",
+      "dependencies": "The definition uses the explicit index swap and Mathlib’s unitary group, adjoint, multiplication and positive-semidefinite predicate.",
+      "hypotheses": "The input is a trace-one positive semidefinite complex matrix. The identity unitary recovers the ordinary PPT premise in Definition 1.",
+      "nonvacuity": "For the normalized identity, every conjugate and every second-factor partial transpose equals the original positive semidefinite matrix.",
+      "quantifiers": "For each input density matrix the test is required for every full nine-dimensional unitary, with the same fixed second-factor partial transpose.",
+      "scope_and_credit": "This is the AP half of Definition 1. Theorem 10 and Sections IV–VII discuss geometry of AP states and provide related scope for the open question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caccdd6b5c6bb1783f94e56d32474f7d74c39566c8e17074fe5455bc26493e14",
+  "repository": "lean4human/L4H-20261210-063448-1B63-wang-chen-song-2026-two-qutrit-as-appt-coincidence",
+  "reviewer_operation": "site-review-EYSmikFQDYh5Dy2BZmtiiXs5ye4a-kkFz6u5hXOn3Uw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract on page 1 asks for equality of AS and AP sets of two-qutrit states. Section I gives the known inclusion and cites [29] for the general question. Section II supplies the convex product-state definition, and Definition 1 supplies both absolute predicates. The six anchored clauses account for the common density domain, global unitary quantifiers, both state predicates, the second-factor partial transpose, and both directions of the asserted equality. Theorem 10 and the later classifications and questions have their own geometric scopes.",
+  "source_digest": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac",
+  "target_id": "proposition"
+}

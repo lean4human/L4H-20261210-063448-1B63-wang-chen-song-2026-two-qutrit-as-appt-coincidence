@@ -24,6 +24,30 @@
           "value": "若两集合相等，就能用整个全局酉轨道上的偏转置半正定性刻画绝对可分性。若存在反例，则可得到一个整个全局酉轨道均为正偏转置的双三能级纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient matrices and repeated eigenvalues are included as long as positivity and trace one hold. Zero weights are allowed. The normalization excludes an empty convex sum.",
+        "correspondence": {
+          "conclusion": "The equivalence of the two predicates for every such matrix is exactly equality of the corresponding state sets. Section I records the inclusion from absolute separability to absolute PPT. The reverse inclusion is the open direction.",
+          "correspondence": "The Lean pair index Fin 3 × Fin 3 records the two tensor factors. Real coefficients sum to one over Fin k and scale Kronecker products of local states. Matrix adjoint implements the dagger and the partial transpose swaps the second row and column indices.",
+          "definitions": "Section II defines separability by a convex sum of product states and Definition 1 takes every global unitary conjugate for both absolute properties. The frozen manuscript spells out normalized positive local factors and the second-factor partial transpose.",
+          "hypotheses": "The outer variable ranges over positive semidefinite, trace-one complex matrices on the tensor product of two three-dimensional Hilbert spaces. Each unitary acts on the full nine-dimensional space.",
+          "reviewer": "site-review-EYSmikFQDYh5Dy2BZmtiiXs5ye4a-kkFz6u5hXOn3Uw",
+          "scope": "The abstract asks about all two-qutrit states. The paper studies full-rank AP states with three distinct eigenvalues in its main classification. The frozen proposition quantifies over every rank and spectrum in the two-qutrit state space.",
+          "source_statement": "The first sentence of the abstract on page 1 asks whether the sets of absolutely separable and absolutely PPT states coincide for two qutrits. Section I recalls the general question and cites reference [29]."
+        },
+        "dependencies": "Target.lean imports Mathlib. The definitions use finite sums, matrix positivity and trace, Kronecker product, real scalar action, the matrix unitary group, and conjugate transpose.",
+        "domains": "The ambient matrices have complex entries and dimension nine, local matrices have dimension three, and the finite convex coefficients are real. The group is the full unitary group of the pair index type.",
+        "evidence": {
+          "audit_sha256": "50ffa5ec1ac933ddfd7b83a071abb4f35fd247bd79169fe71263c1e2f6d3c681",
+          "owner_pull_request": 1,
+          "proposal_sha256": "caccdd6b5c6bb1783f94e56d32474f7d74c39566c8e17074fe5455bc26493e14"
+        },
+        "nonvacuity": "The normalized identity I₉/9 satisfies the ambient hypotheses and both absolute properties. Every unitary fixes it, it factors as (I₃/3) ⊗ (I₃/3), and its partial transpose equals itself.",
+        "preparer": "site-publication-6adbe563426c600ff20fdbbef4846420ca4f04ad",
+        "reviewer": "site-review-EYSmikFQDYh5Dy2BZmtiiXs5ye4a-kkFz6u5hXOn3Uw",
+        "source_sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac",
+        "target_digest": "4821ffaaf86caf9e4f67c1a10e12cf25522c1d1a0357380431dc5060329b203c"
+      },
       "source": {
         "authors": [
           "Nalan Wang",
@@ -36,7 +60,7 @@
         "revision": "6adbe563426c600ff20fdbbef4846420ca4f04ad",
         "sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4821ffaaf86caf9e4f67c1a10e12cf25522c1d1a0357380431dc5060329b203c"
     }
   }

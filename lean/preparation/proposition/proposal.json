@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do the set $\\mathrm{AS}_{3,3}$ of absolutely separable states and the set $\\mathrm{AP}_{3,3}$ of absolutely PPT states on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ coincide?",
+      "id": "coincidence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ρ : QutritASAPPT.PairMatrix, ρ.PosSemidef → ρ.trace = 1 →\n    (QutritASAPPT.absolutelySeparable ρ ↔ QutritASAPPT.absolutelyPPT ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is a positive semidefinite complex matrix with trace $1$.",
+      "id": "density-matrices",
+      "lean_fragment": "∀ ρ : QutritASAPPT.PairMatrix, ρ.PosSemidef → ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $\\sigma$ on the tensor product is separable if it admits a finite decomposition\n\n$$\n\\sigma=\\sum_{i=1}^k p_i\\,A_i\\otimes B_i,\\qquad p_i\\ge 0,\\qquad\\sum_{i=1}^k p_i=1.\n$$\n\nThe weights $p_i$ are real, and the matrices $A_i$ and $B_i$ are local density matrices on $\\mathbb{C}^3$.",
+      "id": "separability",
+      "lean_fragment": "def QutritASAPPT.separable (σ : QutritASAPPT.PairMatrix) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (A B : Fin k → QutritASAPPT.LocalMatrix),\n    (∀ i, 0 ≤ p i) ∧\n      (∑ i, p i) = 1 ∧\n      (∀ i, (A i).PosSemidef ∧ (A i).trace = 1 ∧\n        (B i).PosSemidef ∧ (B i).trace = 1) ∧\n      σ = ∑ i, p i • (A i ⊗ₖ B i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma$ denote partial transposition on the second tensor factor in the standard product basis.",
+      "id": "second-partial-transpose",
+      "lean_fragment": "def QutritASAPPT.partialTranspose (σ : QutritASAPPT.PairMatrix) :\n    QutritASAPPT.PairMatrix :=\n  fun i j => σ (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-qutrit state $\\rho$ is absolutely separable if $U\\rho U^\\dagger$ is separable for every global unitary $U\\in\\mathrm{U}(9)$.",
+      "id": "absolute-separability",
+      "lean_fragment": "def QutritASAPPT.absolutelySeparable (ρ : QutritASAPPT.PairMatrix) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    QutritASAPPT.separable (U.val * ρ * U.valᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is absolutely PPT if $(U\\rho U^\\dagger)^\\Gamma$ is positive semidefinite for every such $U$.",
+      "id": "absolute-ppt",
+      "lean_fragment": "def QutritASAPPT.absolutelyPPT (ρ : QutritASAPPT.PairMatrix) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    (QutritASAPPT.partialTranspose (U.val * ρ * U.valᴴ)).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6adbe563426c600ff20fdbbef4846420ca4f04ad",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses equality of the two state sets as a pointwise equivalence for every two-qutrit density matrix. The definitions use finite convex combinations of product states and all global unitary conjugations.",
+      "credit": "Nalan Wang, Lin Chen and Zhiwei Song restate the two-qutrit question in the abstract of arXiv:2603.20717v1. Their introduction cites Arunachalam, Johnston and Russo in reference [29] for the general question and records the known forward inclusion.",
+      "motivation": "Absolute separability asks whether entanglement can arise anywhere on the global unitary orbit of a state. The question asks whether positivity of the partial transpose across that orbit already ensures separability across the orbit for two qutrits.",
+      "statement": "Do the set $\\mathrm{AS}_{3,3}$ of absolutely separable states and the set $\\mathrm{AP}_{3,3}$ of absolutely PPT states on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ coincide?",
+      "title": "Do absolutely separable and absolutely PPT states coincide for two qutrits?"
+    },
+    "zh": {
+      "contribution": "将两类态的集合相等写成对每个双三能级密度矩阵的逻辑等价。可分性的定义采用局部密度矩阵张量积的有限凸组合，两种绝对性质均量化全部全局酉共轭。",
+      "credit": "Nalan Wang、Lin Chen 与 Zhiwei Song 在 arXiv:2603.20717v1 摘要重述双三能级问题。引言以参考文献 [29] 引用 Arunachalam、Johnston 与 Russo 的一般问题，并记录绝对可分蕴含绝对正偏转置。",
+      "motivation": "绝对可分性要求一个量子态在整个全局酉轨道上都可分。本题问在双三能级体系中，整个轨道上的偏转置半正定性是否足以保证这一性质。",
+      "statement": "在 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上，绝对可分态集合 $\\mathrm{AS}_{3,3}$ 与绝对正偏转置态集合 $\\mathrm{AP}_{3,3}$ 是否相等？",
+      "title": "双三能级绝对可分态与绝对正偏转置态是否重合？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063448-1B63-wang-chen-song-2026-two-qutrit-as-appt-coincidence",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient matrices and repeated eigenvalues are included as long as positivity and trace one hold. Zero weights are allowed. The normalization excludes an empty convex sum.",
+    "correspondence": {
+      "conclusion": "The equivalence of the two predicates for every such matrix is exactly equality of the corresponding state sets. Section I records the inclusion from absolute separability to absolute PPT. The reverse inclusion is the open direction.",
+      "correspondence": "The Lean pair index Fin 3 × Fin 3 records the two tensor factors. Real coefficients sum to one over Fin k and scale Kronecker products of local states. Matrix adjoint implements the dagger and the partial transpose swaps the second row and column indices.",
+      "definitions": "Section II defines separability by a convex sum of product states and Definition 1 takes every global unitary conjugate for both absolute properties. The frozen manuscript spells out normalized positive local factors and the second-factor partial transpose.",
+      "hypotheses": "The outer variable ranges over positive semidefinite, trace-one complex matrices on the tensor product of two three-dimensional Hilbert spaces. Each unitary acts on the full nine-dimensional space.",
+      "reviewer": "site-review-EYSmikFQDYh5Dy2BZmtiiXs5ye4a-kkFz6u5hXOn3Uw",
+      "scope": "The abstract asks about all two-qutrit states. The paper studies full-rank AP states with three distinct eigenvalues in its main classification. The frozen proposition quantifies over every rank and spectrum in the two-qutrit state space.",
+      "source_statement": "The first sentence of the abstract on page 1 asks whether the sets of absolutely separable and absolutely PPT states coincide for two qutrits. Section I recalls the general question and cites reference [29]."
+    },
+    "dependencies": "Target.lean imports Mathlib. The definitions use finite sums, matrix positivity and trace, Kronecker product, real scalar action, the matrix unitary group, and conjugate transpose.",
+    "domains": "The ambient matrices have complex entries and dimension nine, local matrices have dimension three, and the finite convex coefficients are real. The group is the full unitary group of the pair index type.",
+    "nonvacuity": "The normalized identity I₉/9 satisfies the ambient hypotheses and both absolute properties. Every unitary fixes it, it factors as (I₃/3) ⊗ (I₃/3), and its partial transpose equals itself.",
+    "preparer": "site-publication-6adbe563426c600ff20fdbbef4846420ca4f04ad",
+    "reviewer": "site-review-EYSmikFQDYh5Dy2BZmtiiXs5ye4a-kkFz6u5hXOn3Uw",
+    "source_sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac",
+    "target_digest": "4821ffaaf86caf9e4f67c1a10e12cf25522c1d1a0357380431dc5060329b203c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nalan Wang",
+      "Lin Chen",
+      "Zhiwei Song"
+    ],
+    "locator": "arXiv:2603.20717v1, Abstract, p. 1, first sentence. See also § I, p. 2, the paragraph beginning “By definition”, and § II, Definition 1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Wang, Chen and Song restate the question for two qutrits in the abstract. Their introduction credits Arunachalam, Johnston and Russo in reference [29] for the general problem and records the known inclusion $\\mathrm{AS}_{3,3}\\subseteq\\mathrm{AP}_{3,3}$ as part of the general inclusion. Wang, Chen and Song study the geometry of full-rank absolutely PPT states with exactly three distinct eigenvalues. Tran’s Theorem C gives absolute separability under the sufficient spectral inequality of Ahiable, Kothakonda and Winter, Eq. (31).",
+    "revision": "6adbe563426c600ff20fdbbef4846420ca4f04ad",
+    "sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac"
+  },
+  "source_digest": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac",
+  "sources": {
+    "README.md": {
+      "sha256": "87c9fa382106bd3f0ba0c74cd56d4006d0e529283605fdaef4b4a7e4fdb7e6ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker Matrix\n\nabbrev QutritASAPPT.LocalMatrix := Matrix (Fin 3) (Fin 3) ℂ\n\nabbrev QutritASAPPT.PairMatrix := Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ\n\n/-- A finite convex combination of products of local density matrices. -/\ndef QutritASAPPT.separable (σ : QutritASAPPT.PairMatrix) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (A B : Fin k → QutritASAPPT.LocalMatrix),\n    (∀ i, 0 ≤ p i) ∧\n      (∑ i, p i) = 1 ∧\n      (∀ i, (A i).PosSemidef ∧ (A i).trace = 1 ∧\n        (B i).PosSemidef ∧ (B i).trace = 1) ∧\n      σ = ∑ i, p i • (A i ⊗ₖ B i)\n\n/-- Transpose the second tensor factor in the standard product basis. -/\ndef QutritASAPPT.partialTranspose (σ : QutritASAPPT.PairMatrix) :\n    QutritASAPPT.PairMatrix :=\n  fun i j => σ (i.1, j.2) (j.1, i.2)\n\ndef QutritASAPPT.absolutelySeparable (ρ : QutritASAPPT.PairMatrix) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    QutritASAPPT.separable (U.val * ρ * U.valᴴ)\n\ndef QutritASAPPT.absolutelyPPT (ρ : QutritASAPPT.PairMatrix) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    (QutritASAPPT.partialTranspose (U.val * ρ * U.valᴴ)).PosSemidef\n\n/-- The absolutely separable and absolutely PPT sets of two-qutrit states coincide. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : QutritASAPPT.PairMatrix, ρ.PosSemidef → ρ.trace = 1 →\n    (QutritASAPPT.absolutelySeparable ρ ↔ QutritASAPPT.absolutelyPPT ρ)\n",
+    "state": "preparing",
+    "target_digest": "4821ffaaf86caf9e4f67c1a10e12cf25522c1d1a0357380431dc5060329b203c"
+  },
+  "target_id": "proposition"
+}
